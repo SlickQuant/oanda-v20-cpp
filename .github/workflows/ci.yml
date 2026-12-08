@@ -1,5 +1,10 @@
 name: C++ SDK
-on: [push, pull_request, workflow_dispatch]
+# Not on tags: release.yml packages the install trees of the CI run for the tagged commit
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -37,9 +42,16 @@ jobs:
           sudo apt-get install -y g++-14
           echo 'CC=gcc-14' >> "$GITHUB_ENV"
           echo 'CXX=g++-14' >> "$GITHUB_ENV"
+      # A master commit, since the newest vcpkg release (2026.10.16) has slick-net 4.0.0 and the SDK needs 4.3.1
       - name: vcpkg
+        uses: actions/checkout@v4
+        with:
+          repository: microsoft/vcpkg
+          ref: c424a39c3297a88fd83c6c797fcc3be932afed2a
+          path: out/vcpkg
+          persist-credentials: false
+      - name: vcpkg triplet and binary cache
         run: |
-          git clone --branch 2025.12.12 --depth 1 https://github.com/microsoft/vcpkg.git out/vcpkg
           triplet="${{ matrix.triplet }}"
           if [[ "$triplet" == osx ]]; then
             if [[ "$(uname -m)" == arm64 ]]; then triplet=arm64-osx; else triplet=x64-osx; fi
@@ -47,11 +59,12 @@ jobs:
           echo "SDK_TRIPLET=$triplet" >> "$GITHUB_ENV"
           mkdir -p out/vcpkg-cache
           echo "VCPKG_DEFAULT_BINARY_CACHE=$GITHUB_WORKSPACE/out/vcpkg-cache" >> "$GITHUB_ENV"
+      # vcpkg builds every package in Debug and Release, so both configs share one cache
       - name: Cache vcpkg binaries
         uses: actions/cache@v4
         with:
           path: out/vcpkg-cache
-          key: vcpkg-${{ env.SDK_TRIPLET }}-${{ matrix.config }}-${{ hashFiles('.github/workflows/ci.yml') }}
+          key: vcpkg-${{ env.SDK_TRIPLET }}-${{ hashFiles('.github/workflows/ci.yml') }}
           restore-keys: vcpkg-${{ env.SDK_TRIPLET }}-
       - name: Bootstrap vcpkg on Windows
         if: runner.os == 'Windows'
@@ -60,14 +73,15 @@ jobs:
       - name: Bootstrap vcpkg on Unix
         if: runner.os != 'Windows'
         run: out/vcpkg/bootstrap-vcpkg.sh -disableMetrics
-      - name: Install system dependencies
-        run: out/vcpkg/vcpkg install boost-asio boost-beast boost-context openssl nlohmann-json gtest --triplet ${{ env.SDK_TRIPLET }}
-      - name: Build SlickQuant dependencies
-        run: python tools/bootstrap_dependencies.py --vcpkg out/vcpkg --triplet ${{ env.SDK_TRIPLET }} --config ${{ matrix.config }}
+      # slick-net brings Boost, OpenSSL and the other SlickQuant libraries
+      - name: Install dependencies
+        run: out/vcpkg/vcpkg install slick-net nlohmann-json gtest --triplet ${{ env.SDK_TRIPLET }}
       - name: Generated sources
         run: python tools/generate.py --check
       - name: Source formatting
         run: clang-format --dry-run --Werror include/oanda/v20/*.hpp src/*.cpp tests/*.cpp tests/*.hpp tests/package_consumer/*.cpp examples/*.cpp
+      # Fails rather than fetching slick-net when vcpkg's is missing, since a fetched copy is installed into the
+      # tree release.yml ships
       - name: Configure
         run: >-
           cmake -S . -B build
@@ -75,7 +89,7 @@ jobs:
           -DCMAKE_CONFIGURATION_TYPES=${{ matrix.config }}
           -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/out/vcpkg/scripts/buildsystems/vcpkg.cmake"
           -DVCPKG_TARGET_TRIPLET=${{ env.SDK_TRIPLET }}
-          -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/out/dependencies/install"
+          -DCMAKE_REQUIRE_FIND_PACKAGE_slick-net=ON
       - name: Build
         run: cmake --build build --config ${{ matrix.config }} --parallel 2
       - name: Offline tests
@@ -83,6 +97,14 @@ jobs:
       - name: Install and consume
         run: |
           cmake --install build --config ${{ matrix.config }} --prefix "$GITHUB_WORKSPACE/out/install"
-          cmake -S tests/package_consumer -B out/consumer -DCMAKE_BUILD_TYPE=${{ matrix.config }} -DCMAKE_CONFIGURATION_TYPES=${{ matrix.config }} -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/out/vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=${{ env.SDK_TRIPLET }} -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/out/install;$GITHUB_WORKSPACE/out/dependencies/install"
+          cmake -S tests/package_consumer -B out/consumer -DCMAKE_BUILD_TYPE=${{ matrix.config }} -DCMAKE_CONFIGURATION_TYPES=${{ matrix.config }} -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/out/vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=${{ env.SDK_TRIPLET }} -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/out/install"
           cmake --build out/consumer --config ${{ matrix.config }} --parallel 2
           ctest --test-dir out/consumer -C ${{ matrix.config }} --output-on-failure
+      # The trees release.yml ships. A pull request run builds a merge commit, so it uploads nothing.
+      - name: Upload install tree
+        if: github.event_name != 'pull_request' && (matrix.config == 'Release' || runner.os == 'Windows')
+        uses: actions/upload-artifact@v4
+        with:
+          name: oanda-v20-cpp-install-${{ env.SDK_TRIPLET }}-${{ matrix.config }}
+          path: out/install
+          if-no-files-found: error

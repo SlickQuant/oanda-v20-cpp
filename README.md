@@ -6,9 +6,12 @@ The SDK provides typed requests and responses, blocking calls, asynchronous call
 
 ## Build
 
-Requirements: CMake 3.25+, a C++20 compiler, nlohmann/json, and slick-net 4.3+ (its `HttpSession` carries the keep-alive REST connection). Tests also require GoogleTest. Boost and OpenSSL are dependencies of slick-net. If no installed slick-net 4.3+ is found, CMake fetches the `v4.3.0` tag from GitHub, and `cmake --install` then installs it next to the SDK.
+Requirements: CMake 3.25+, a C++20 compiler, nlohmann/json, and slick-net 4.3.1+ (its `HttpSession` carries the keep-alive REST connection). Tests also require GoogleTest. Boost and OpenSSL are dependencies of slick-net. If no installed slick-net 4.3.1+ is found, CMake fetches the `v4.3.1` tag from GitHub, and `cmake --install` then installs it next to the SDK.
+
+vcpkg's `slick-net` port brings Boost, OpenSSL, and the other SlickQuant libraries. It reached 4.3.1 after vcpkg's 2026.10.16 release, so use a newer checkout (CI pins master commit `c424a39`). Use `x64-linux`, `arm64-osx`, or `x64-osx` as appropriate on other systems.
 
 ```powershell
+vcpkg install slick-net nlohmann-json gtest --triplet x64-windows
 cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=D:/repo/vcpkg/scripts/buildsystems/vcpkg.cmake
 cmake --build build --config Release --parallel 2
 ctest --test-dir build -C Release --output-on-failure
@@ -22,18 +25,7 @@ find_package(oanda-v20-cpp CONFIG REQUIRED)
 target_link_libraries(my-app PRIVATE oanda-v20-cpp::oanda-v20-cpp)
 ```
 
-GitHub releases also carry prebuilt install trees for Linux x64, macOS arm64, and Windows x64 (Debug and Release, with the Debug library named `oanda-v20-cppd`). Add one to `CMAKE_PREFIX_PATH`. slick-net 4.3+, nlohmann/json, Boost, and OpenSSL still have to be installed.
-
-To prebuild the pinned SlickQuant dependencies once instead of fetching them in each build tree (CI does this), install `boost-asio`, `boost-beast`, `boost-context`,
-`openssl`, `nlohmann-json`, and `gtest` through vcpkg, then run:
-
-```powershell
-python tools/bootstrap_dependencies.py --vcpkg D:/repo/vcpkg --triplet x64-windows --config Release
-cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=D:/repo/vcpkg/scripts/buildsystems/vcpkg.cmake -DCMAKE_PREFIX_PATH="$PWD/out/dependencies/install"
-```
-
-The bootstrap tool checks out pinned SlickQuant dependencies and installs them under
-`out/dependencies/install`. It requires Git and CMake on `PATH`. Use `x64-linux`, `arm64-osx`, or `x64-osx` as appropriate on other systems.
+GitHub releases also carry prebuilt install trees for Linux x64, macOS arm64, and Windows x64 (Debug and Release, with the Debug library named `oanda-v20-cppd`). Add one to `CMAKE_PREFIX_PATH`. They are built against vcpkg's default triplets (`x64-windows` on Windows), and slick-net 4.3.1+ and nlohmann/json still have to be installed.
 
 ## Requests
 

@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  # Runs first so a tag with no CHANGELOG entry or the wrong project version fails before the long builds
+  # Runs first so a tag with no CHANGELOG entry or the wrong project version fails before waiting on CI
   notes:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -39,7 +39,7 @@ jobs:
 
           ## Downloads
 
-          Each archive is a CMake install tree with the static library (Debug and Release on Windows). Add it to `CMAKE_PREFIX_PATH` and use `find_package(oanda-v20-cpp)`. slick-net 4.3+, nlohmann/json, Boost and OpenSSL must still be installed.
+          Each archive is a CMake install tree with the static library (Debug and Release on Windows). Add it to `CMAKE_PREFIX_PATH` and use `find_package(oanda-v20-cpp)`. slick-net 4.3.1+ and nlohmann/json must still be installed, for example with `vcpkg install slick-net nlohmann-json` (the Windows archive matches the `x64-windows` triplet).
           EOF
           cat release_notes.md
 
@@ -48,119 +48,84 @@ jobs:
           name: release-notes
           path: release_notes.md
 
-  build-and-package:
+  # Nothing is rebuilt: CI already built, tested, installed and consumed these trees for the tagged commit
+  package:
     needs: notes
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-latest
-            platform: linux-x64
-            triplet: x64-linux
-            archive_ext: tar.gz
-            configs: Release
-          - os: windows-latest
-            platform: windows-x64
-            triplet: x64-windows
-            archive_ext: zip
-            # MSVC cannot mix runtimes, so Debug consumers need their own build
-            configs: Debug Release
-          - os: macos-latest
-            platform: macos-arm64
-            triplet: arm64-osx
-            archive_ext: tar.gz
-            configs: Release
-    runs-on: ${{ matrix.os }}
-    # Covers building Boost and OpenSSL on a cache miss; a hung step would otherwise run for six hours
-    timeout-minutes: 120
-    defaults:
-      run:
-        shell: bash
+    runs-on: ubuntu-latest
+    # Mostly waiting for a CI run still in progress
+    timeout-minutes: 90
+    permissions:
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Linux compiler
-        if: runner.os == 'Linux'
+      - name: Find the CI run for the tagged commit
+        id: ci
         run: |
-          sudo apt-get update
-          sudo apt-get install -y g++-14
-          echo 'CC=gcc-14' >> "$GITHUB_ENV"
-          echo 'CXX=g++-14' >> "$GITHUB_ENV"
-
-      - name: vcpkg
-        run: |
-          git clone --branch 2025.12.12 --depth 1 https://github.com/microsoft/vcpkg.git out/vcpkg
-          mkdir -p out/vcpkg-cache
-          echo "VCPKG_DEFAULT_BINARY_CACHE=$GITHUB_WORKSPACE/out/vcpkg-cache" >> "$GITHUB_ENV"
-
-      # Same key as ci.yml, so a tag on a commit CI already built reuses its Boost and OpenSSL binaries
-      - name: Restore vcpkg binaries
-        uses: actions/cache/restore@v4
-        with:
-          path: out/vcpkg-cache
-          key: vcpkg-${{ matrix.triplet }}-Release-${{ hashFiles('.github/workflows/ci.yml') }}
-          restore-keys: vcpkg-${{ matrix.triplet }}-
-
-      - name: Bootstrap vcpkg on Windows
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: .\out\vcpkg\bootstrap-vcpkg.bat -disableMetrics
-
-      - name: Bootstrap vcpkg on Unix
-        if: runner.os != 'Windows'
-        run: out/vcpkg/bootstrap-vcpkg.sh -disableMetrics
-
-      - name: Install system dependencies
-        run: out/vcpkg/vcpkg install boost-asio boost-beast boost-context openssl nlohmann-json --triplet ${{ matrix.triplet }}
-
-      # Each config gets its own SlickQuant dependencies, since slick-net's Debug and Release libraries share a name
-      - name: Build and install
-        run: |
-          for config in ${{ matrix.configs }}; do
-            python tools/bootstrap_dependencies.py --vcpkg out/vcpkg --triplet ${{ matrix.triplet }} --config "$config" --work "out/dependencies-$config"
-            cmake -S . -B "build-$config" \
-              -DCMAKE_BUILD_TYPE="$config" -DCMAKE_CONFIGURATION_TYPES="$config" \
-              -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/out/vcpkg/scripts/buildsystems/vcpkg.cmake" \
-              -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
-              -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/out/dependencies-$config/install" \
-              -DOANDA_V20_CPP_BUILD_TESTS=OFF -DOANDA_V20_CPP_BUILD_EXAMPLES=OFF
-            cmake --build "build-$config" --config "$config" --parallel 2
-            cmake --install "build-$config" --config "$config" --prefix "$GITHUB_WORKSPACE/dist"
+          # Prefers a successful run, else the newest. A pull request run builds a merge commit, not this one.
+          # Retried because a branch pushed with the tag may not have its run yet.
+          for attempt in 1 2 3 4 5 6; do
+            run_id=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --limit 20 --json databaseId,event,conclusion \
+              --jq '[.[] | select(.event != "pull_request")] | (map(select(.conclusion == "success")) + .)[0].databaseId // empty')
+            if [ -n "$run_id" ]; then
+              break
+            fi
+            sleep 20
           done
-
-      # Builds and runs a consumer given only the finished install tree, as a release user would
-      - name: Verify package
-        run: |
-          for config in ${{ matrix.configs }}; do
-            cmake -S tests/package_consumer -B "consumer-$config" \
-              -DCMAKE_BUILD_TYPE="$config" -DCMAKE_CONFIGURATION_TYPES="$config" \
-              -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/out/vcpkg/scripts/buildsystems/vcpkg.cmake" \
-              -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
-              -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/dist;$GITHUB_WORKSPACE/out/dependencies-$config/install"
-            cmake --build "consumer-$config" --config "$config" --parallel 2
-            ctest --test-dir "consumer-$config" -C "$config" --output-on-failure
-          done
-
-      - name: Create archive
-        run: |
-          archive="$PWD/oanda-v20-cpp-${{ github.ref_name }}-${{ matrix.platform }}.${{ matrix.archive_ext }}"
-          cd dist
-          if [ "${{ matrix.archive_ext }}" = zip ]; then
-            cmake -E tar cfv "$archive" --format=zip .
-          else
-            cmake -E tar cfzv "$archive" .
+          if [ -z "$run_id" ]; then
+            echo "::error::No CI run for $GITHUB_SHA. Push it to a branch or run CI on $GITHUB_REF_NAME, then re-run this workflow."
+            exit 1
           fi
+          gh run watch "$run_id" --interval 30 > /dev/null
+          conclusion=$(gh run view "$run_id" --json conclusion --jq .conclusion)
+          if [ "$conclusion" != success ]; then
+            echo "::error::CI run $run_id for $GITHUB_SHA ended with ${conclusion:-no conclusion}"
+            exit 1
+          fi
+          echo "Packaging CI run $run_id"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.ci.outputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: oanda-v20-cpp-install-*
+          path: install
+
+      # Windows ships Debug and Release in one tree, since MSVC cannot mix runtimes and the Debug library has a d suffix
+      - name: Create archives
+        run: |
+          while read -r triplet platform ext configs; do
+            for config in $configs; do
+              tree="install/oanda-v20-cpp-install-$triplet-$config"
+              if [ ! -d "$tree" ]; then
+                echo "::error::CI run has no $triplet $config install tree"
+                exit 1
+              fi
+              mkdir -p "dist/$platform"
+              cp -R "$tree/." "dist/$platform/"
+            done
+            archive="$PWD/oanda-v20-cpp-$GITHUB_REF_NAME-$platform.$ext"
+            if [ "$ext" = zip ]; then
+              (cd "dist/$platform" && cmake -E tar cfv "$archive" --format=zip .)
+            else
+              (cd "dist/$platform" && cmake -E tar cfzv "$archive" .)
+            fi
+          done <<'EOF'
+          x64-linux linux-x64 tar.gz Release
+          arm64-osx macos-arm64 tar.gz Release
+          x64-windows windows-x64 zip Debug Release
+          EOF
 
       - uses: actions/upload-artifact@v4
         with:
-          name: oanda-v20-cpp-${{ matrix.platform }}
-          path: oanda-v20-cpp-*.${{ matrix.archive_ext }}
+          name: release-archives
+          path: oanda-v20-cpp-${{ github.ref_name }}-*
           if-no-files-found: error
 
   create-release:
-    needs: [notes, build-and-package]
+    needs: [notes, package]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
