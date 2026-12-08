@@ -1,0 +1,5500 @@
+{
+  "retrieved": "2026-12-05",
+  "sources": [
+    "https://developer.oanda.com/rest-live-v20/account-df/",
+    "https://developer.oanda.com/rest-live-v20/instrument-df/",
+    "https://developer.oanda.com/rest-live-v20/order-df/",
+    "https://developer.oanda.com/rest-live-v20/trade-df/",
+    "https://developer.oanda.com/rest-live-v20/position-df/",
+    "https://developer.oanda.com/rest-live-v20/transaction-df/",
+    "https://developer.oanda.com/rest-live-v20/pricing-df/",
+    "https://developer.oanda.com/rest-live-v20/pricing-common-df/",
+    "https://developer.oanda.com/rest-live-v20/primitives-df/"
+  ],
+  "definitions": {
+    "AccountID": {
+      "type": "string"
+    },
+    "Account": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "currency": {
+          "$ref": "#/definitions/Currency"
+        },
+        "createdByUserID": {
+          "type": "integer"
+        },
+        "createdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "guaranteedStopLossOrderParameters": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderParameters"
+        },
+        "guaranteedStopLossOrderMode": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderMode"
+        },
+        "guaranteedStopLossOrderMutability": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderMutability"
+        },
+        "resettablePLTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "marginRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "openTradeCount": {
+          "type": "integer"
+        },
+        "openPositionCount": {
+          "type": "integer"
+        },
+        "pendingOrderCount": {
+          "type": "integer"
+        },
+        "hedgingEnabled": {
+          "type": "boolean"
+        },
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "NAV": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginAvailable": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "positionValue": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutUnrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutNAV": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutMarginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutPercent": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "marginCloseoutPositionValue": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "withdrawalLimit": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallMarginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallPercent": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "balance": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "pl": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "resettablePL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "commission": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "guaranteedExecutionFees": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallEnterTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "marginCallExtensionCount": {
+          "type": "integer"
+        },
+        "lastMarginCallExtensionTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "lastTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeSummary"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Position"
+          }
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Order"
+          }
+        }
+      }
+    },
+    "AccountChangesState": {
+      "type": "object",
+      "properties": {
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "NAV": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginAvailable": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "positionValue": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutUnrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutNAV": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutMarginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutPercent": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "marginCloseoutPositionValue": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "withdrawalLimit": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallMarginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallPercent": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "balance": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "pl": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "resettablePL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "commission": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "guaranteedExecutionFees": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallEnterTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "marginCallExtensionCount": {
+          "type": "integer"
+        },
+        "lastMarginCallExtensionTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DynamicOrderState"
+          }
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CalculatedTradeState"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CalculatedPositionState"
+          }
+        }
+      }
+    },
+    "AccountProperties": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "mt4AccountID": {
+          "type": "integer"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "GuaranteedStopLossOrderParameters": {
+      "type": "object",
+      "properties": {
+        "mutabilityMarketOpen": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderMutability"
+        },
+        "mutabilityMarketHalted": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderMutability"
+        }
+      }
+    },
+    "GuaranteedStopLossOrderMode": {
+      "type": "string",
+      "enum": [
+        "DISABLED",
+        "ALLOWED",
+        "REQUIRED"
+      ]
+    },
+    "GuaranteedStopLossOrderMutability": {
+      "type": "string",
+      "enum": [
+        "FIXED",
+        "REPLACEABLE",
+        "CANCELABLE",
+        "PRICE_WIDEN_ONLY"
+      ]
+    },
+    "AccountSummary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "currency": {
+          "$ref": "#/definitions/Currency"
+        },
+        "createdByUserID": {
+          "type": "integer"
+        },
+        "createdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "guaranteedStopLossOrderParameters": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderParameters"
+        },
+        "guaranteedStopLossOrderMode": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderMode"
+        },
+        "guaranteedStopLossOrderMutability": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderMutability"
+        },
+        "resettablePLTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "marginRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "openTradeCount": {
+          "type": "integer"
+        },
+        "openPositionCount": {
+          "type": "integer"
+        },
+        "pendingOrderCount": {
+          "type": "integer"
+        },
+        "hedgingEnabled": {
+          "type": "boolean"
+        },
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "NAV": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginAvailable": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "positionValue": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutUnrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutNAV": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutMarginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutPercent": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "marginCloseoutPositionValue": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "withdrawalLimit": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallMarginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallPercent": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "balance": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "pl": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "resettablePL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "commission": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "guaranteedExecutionFees": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallEnterTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "marginCallExtensionCount": {
+          "type": "integer"
+        },
+        "lastMarginCallExtensionTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "lastTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      }
+    },
+    "AccumulatedAccountState": {
+      "type": "object",
+      "properties": {
+        "balance": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "pl": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "resettablePL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "commission": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "guaranteedExecutionFees": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallEnterTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "marginCallExtensionCount": {
+          "type": "integer"
+        },
+        "lastMarginCallExtensionTime": {
+          "$ref": "#/definitions/DateTime"
+        }
+      }
+    },
+    "CalculatedAccountState": {
+      "type": "object",
+      "properties": {
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "NAV": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginAvailable": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "positionValue": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutUnrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutNAV": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutMarginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCloseoutPercent": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "marginCloseoutPositionValue": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "withdrawalLimit": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallMarginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginCallPercent": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "AccountChanges": {
+      "type": "object",
+      "properties": {
+        "ordersCreated": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Order"
+          }
+        },
+        "ordersCancelled": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Order"
+          }
+        },
+        "ordersFilled": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Order"
+          }
+        },
+        "ordersTriggered": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Order"
+          }
+        },
+        "tradesOpened": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeSummary"
+          }
+        },
+        "tradesReduced": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeSummary"
+          }
+        },
+        "tradesClosed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeSummary"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Position"
+          }
+        },
+        "transactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Transaction"
+          }
+        }
+      }
+    },
+    "AccountFinancingMode": {
+      "type": "string",
+      "enum": [
+        "NO_FINANCING",
+        "SECOND_BY_SECOND",
+        "DAILY"
+      ]
+    },
+    "UserAttributes": {
+      "type": "object",
+      "properties": {
+        "userID": {
+          "type": "integer"
+        },
+        "username": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "divisionAbbreviation": {
+          "type": "string"
+        },
+        "languageAbbreviation": {
+          "type": "string"
+        },
+        "homeCurrency": {
+          "$ref": "#/definitions/Currency"
+        }
+      }
+    },
+    "PositionAggregationMode": {
+      "type": "string",
+      "enum": [
+        "ABSOLUTE_SUM",
+        "MAXIMAL_SIDE",
+        "NET_SUM"
+      ]
+    },
+    "CandlestickGranularity": {
+      "type": "string",
+      "enum": [
+        "S5",
+        "S10",
+        "S15",
+        "S30",
+        "M1",
+        "M2",
+        "M4",
+        "M5",
+        "M10",
+        "M15",
+        "M30",
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H6",
+        "H8",
+        "H12",
+        "D",
+        "W",
+        "M"
+      ]
+    },
+    "WeeklyAlignment": {
+      "type": "string",
+      "enum": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
+    },
+    "Candlestick": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "bid": {
+          "$ref": "#/definitions/CandlestickData"
+        },
+        "ask": {
+          "$ref": "#/definitions/CandlestickData"
+        },
+        "mid": {
+          "$ref": "#/definitions/CandlestickData"
+        },
+        "volume": {
+          "type": "integer"
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "CandlestickData": {
+      "type": "object",
+      "properties": {
+        "o": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "h": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "l": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "c": {
+          "$ref": "#/definitions/PriceValue"
+        }
+      }
+    },
+    "CandlestickResponse": {
+      "type": "object",
+      "properties": {
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "granularity": {
+          "$ref": "#/definitions/CandlestickGranularity"
+        },
+        "candles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Candlestick"
+          }
+        }
+      }
+    },
+    "Order": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      }
+    },
+    "MarketOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "tradeClose": {
+          "$ref": "#/definitions/MarketOrderTradeClose"
+        },
+        "longPositionCloseout": {
+          "$ref": "#/definitions/MarketOrderPositionCloseout"
+        },
+        "shortPositionCloseout": {
+          "$ref": "#/definitions/MarketOrderPositionCloseout"
+        },
+        "marginCloseout": {
+          "$ref": "#/definitions/MarketOrderMarginCloseout"
+        },
+        "delayedTradeClose": {
+          "$ref": "#/definitions/MarketOrderDelayedTradeClose"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "timeInForce",
+        "positionFill"
+      ]
+    },
+    "FixedPriceOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "tradeState": {
+          "type": "string"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "positionFill",
+        "tradeState"
+      ]
+    },
+    "LimitOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "replacedByOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "StopOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "replacedByOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "MarketIfTouchedOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "initialMarketPrice": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "replacedByOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "TakeProfitOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "replacedByOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "StopLossOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "guaranteedExecutionPremium": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "guaranteed": {
+          "type": "boolean"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "replacedByOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "GuaranteedStopLossOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "guaranteedExecutionPremium": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "replacedByOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "TrailingStopLossOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "createTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/OrderState"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "trailingStopValue": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "fillingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "filledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "tradeOpenedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeReducedID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "tradeClosedIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "cancelledTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "replacedByOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      },
+      "required": [
+        "tradeID",
+        "distance",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "MarketOrderRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "timeInForce",
+        "positionFill"
+      ]
+    },
+    "LimitOrderRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "StopOrderRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "MarketIfTouchedOrderRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "TakeProfitOrderRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "StopLossOrderRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "guaranteed": {
+          "type": "boolean"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "GuaranteedStopLossOrderRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "TrailingStopLossOrderRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/OrderType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "tradeID",
+        "distance",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "OrderID": {
+      "type": "string"
+    },
+    "OrderType": {
+      "type": "string",
+      "enum": [
+        "MARKET",
+        "LIMIT",
+        "STOP",
+        "MARKET_IF_TOUCHED",
+        "TAKE_PROFIT",
+        "STOP_LOSS",
+        "GUARANTEED_STOP_LOSS",
+        "TRAILING_STOP_LOSS",
+        "FIXED_PRICE"
+      ]
+    },
+    "CancellableOrderType": {
+      "type": "string",
+      "enum": [
+        "LIMIT",
+        "STOP",
+        "MARKET_IF_TOUCHED",
+        "TAKE_PROFIT",
+        "STOP_LOSS",
+        "GUARANTEED_STOP_LOSS",
+        "TRAILING_STOP_LOSS"
+      ]
+    },
+    "OrderState": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "FILLED",
+        "TRIGGERED",
+        "CANCELLED"
+      ]
+    },
+    "OrderStateFilter": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "FILLED",
+        "TRIGGERED",
+        "CANCELLED",
+        "ALL"
+      ]
+    },
+    "OrderIdentifier": {
+      "type": "object",
+      "properties": {
+        "orderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "clientOrderID": {
+          "$ref": "#/definitions/ClientID"
+        }
+      }
+    },
+    "OrderSpecifier": {
+      "type": "string"
+    },
+    "TimeInForce": {
+      "type": "string",
+      "enum": [
+        "GTC",
+        "GTD",
+        "GFD",
+        "FOK",
+        "IOC"
+      ]
+    },
+    "OrderPositionFill": {
+      "type": "string",
+      "enum": [
+        "OPEN_ONLY",
+        "REDUCE_FIRST",
+        "REDUCE_ONLY",
+        "DEFAULT"
+      ]
+    },
+    "OrderTriggerCondition": {
+      "type": "string",
+      "enum": [
+        "DEFAULT",
+        "INVERSE",
+        "BID",
+        "ASK",
+        "MID"
+      ]
+    },
+    "DynamicOrderState": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "trailingStopValue": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "triggerDistance": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "isTriggerDistanceExact": {
+          "type": "boolean"
+        }
+      }
+    },
+    "UnitsAvailableDetails": {
+      "type": "object",
+      "properties": {
+        "long": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "short": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "UnitsAvailable": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "$ref": "#/definitions/UnitsAvailableDetails"
+        },
+        "reduceFirst": {
+          "$ref": "#/definitions/UnitsAvailableDetails"
+        },
+        "reduceOnly": {
+          "$ref": "#/definitions/UnitsAvailableDetails"
+        },
+        "openOnly": {
+          "$ref": "#/definitions/UnitsAvailableDetails"
+        }
+      }
+    },
+    "GuaranteedStopLossOrderEntryData": {
+      "type": "object",
+      "properties": {
+        "minimumDistance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "premium": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "levelRestriction": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderLevelRestriction"
+        }
+      }
+    },
+    "TradeID": {
+      "type": "string"
+    },
+    "TradeState": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "CLOSED",
+        "CLOSE_WHEN_TRADEABLE"
+      ]
+    },
+    "TradeStateFilter": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "CLOSED",
+        "CLOSE_WHEN_TRADEABLE",
+        "ALL"
+      ]
+    },
+    "TradeSpecifier": {
+      "type": "string"
+    },
+    "Trade": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "openTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/TradeState"
+        },
+        "initialUnits": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "initialMarginRequired": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "currentUnits": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "realizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "averageClosePrice": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "closingTransactionIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TransactionID"
+          }
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "closeTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOrder": {
+          "$ref": "#/definitions/TakeProfitOrder"
+        },
+        "stopLossOrder": {
+          "$ref": "#/definitions/StopLossOrder"
+        },
+        "trailingStopLossOrder": {
+          "$ref": "#/definitions/TrailingStopLossOrder"
+        }
+      }
+    },
+    "TradeSummary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "openTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "state": {
+          "$ref": "#/definitions/TradeState"
+        },
+        "initialUnits": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "initialMarginRequired": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "currentUnits": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "realizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "averageClosePrice": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "closingTransactionIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TransactionID"
+          }
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "closeTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "stopLossOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "guaranteedStopLossOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "trailingStopLossOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      }
+    },
+    "CalculatedTradeState": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        }
+      }
+    },
+    "TradePL": {
+      "type": "string",
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "ZERO"
+      ]
+    },
+    "Position": {
+      "type": "object",
+      "properties": {
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "pl": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "resettablePL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "commission": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "guaranteedExecutionFees": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "long": {
+          "$ref": "#/definitions/PositionSide"
+        },
+        "short": {
+          "$ref": "#/definitions/PositionSide"
+        }
+      }
+    },
+    "PositionSide": {
+      "type": "object",
+      "properties": {
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "averagePrice": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "tradeIDs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeID"
+          }
+        },
+        "pl": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "unrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "resettablePL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "guaranteedExecutionFees": {
+          "$ref": "#/definitions/AccountUnits"
+        }
+      }
+    },
+    "CalculatedPositionState": {
+      "type": "object",
+      "properties": {
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "netUnrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "longUnrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "shortUnrealizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "marginUsed": {
+          "$ref": "#/definitions/AccountUnits"
+        }
+      }
+    },
+    "Transaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        }
+      }
+    },
+    "CreateTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "divisionID": {
+          "type": "integer"
+        },
+        "siteID": {
+          "type": "integer"
+        },
+        "accountUserID": {
+          "type": "integer"
+        },
+        "accountNumber": {
+          "type": "integer"
+        },
+        "homeCurrency": {
+          "$ref": "#/definitions/Currency"
+        }
+      }
+    },
+    "CloseTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        }
+      }
+    },
+    "ReopenTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        }
+      }
+    },
+    "ClientConfigureTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "marginRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "ClientConfigureRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "marginRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      }
+    },
+    "TransferFundsTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "amount": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "fundingReason": {
+          "$ref": "#/definitions/FundingReason"
+        },
+        "comment": {
+          "type": "string"
+        },
+        "accountBalance": {
+          "$ref": "#/definitions/AccountUnits"
+        }
+      }
+    },
+    "TransferFundsRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "amount": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "fundingReason": {
+          "$ref": "#/definitions/FundingReason"
+        },
+        "comment": {
+          "type": "string"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      }
+    },
+    "MarketOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "tradeClose": {
+          "$ref": "#/definitions/MarketOrderTradeClose"
+        },
+        "longPositionCloseout": {
+          "$ref": "#/definitions/MarketOrderPositionCloseout"
+        },
+        "shortPositionCloseout": {
+          "$ref": "#/definitions/MarketOrderPositionCloseout"
+        },
+        "marginCloseout": {
+          "$ref": "#/definitions/MarketOrderMarginCloseout"
+        },
+        "delayedTradeClose": {
+          "$ref": "#/definitions/MarketOrderDelayedTradeClose"
+        },
+        "reason": {
+          "$ref": "#/definitions/MarketOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "timeInForce",
+        "positionFill"
+      ]
+    },
+    "MarketOrderRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "tradeClose": {
+          "$ref": "#/definitions/MarketOrderTradeClose"
+        },
+        "longPositionCloseout": {
+          "$ref": "#/definitions/MarketOrderPositionCloseout"
+        },
+        "shortPositionCloseout": {
+          "$ref": "#/definitions/MarketOrderPositionCloseout"
+        },
+        "marginCloseout": {
+          "$ref": "#/definitions/MarketOrderMarginCloseout"
+        },
+        "delayedTradeClose": {
+          "$ref": "#/definitions/MarketOrderDelayedTradeClose"
+        },
+        "reason": {
+          "$ref": "#/definitions/MarketOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "timeInForce",
+        "positionFill"
+      ]
+    },
+    "FixedPriceOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "tradeState": {
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/FixedPriceOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "positionFill",
+        "tradeState"
+      ]
+    },
+    "LimitOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/LimitOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "LimitOrderRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/LimitOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "intendedReplacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "StopOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/StopOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "StopOrderRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/StopOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "intendedReplacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "MarketIfTouchedOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/MarketIfTouchedOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "MarketIfTouchedOrderRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "priceBound": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "positionFill": {
+          "$ref": "#/definitions/OrderPositionFill"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/MarketIfTouchedOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "takeProfitOnFill": {
+          "$ref": "#/definitions/TakeProfitDetails"
+        },
+        "stopLossOnFill": {
+          "$ref": "#/definitions/StopLossDetails"
+        },
+        "trailingStopLossOnFill": {
+          "$ref": "#/definitions/TrailingStopLossDetails"
+        },
+        "guaranteedStopLossOnFill": {
+          "$ref": "#/definitions/GuaranteedStopLossDetails"
+        },
+        "tradeClientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "intendedReplacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      },
+      "required": [
+        "instrument",
+        "units",
+        "price",
+        "timeInForce",
+        "positionFill",
+        "triggerCondition"
+      ]
+    },
+    "TakeProfitOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/TakeProfitOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "orderFillTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "TakeProfitOrderRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/TakeProfitOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "orderFillTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "intendedReplacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "StopLossOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "guaranteed": {
+          "type": "boolean"
+        },
+        "guaranteedExecutionPremium": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "reason": {
+          "$ref": "#/definitions/StopLossOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "orderFillTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "StopLossOrderRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "guaranteed": {
+          "type": "boolean"
+        },
+        "reason": {
+          "$ref": "#/definitions/StopLossOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "orderFillTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "intendedReplacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "GuaranteedStopLossOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "guaranteedExecutionPremium": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "reason": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "orderFillTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "GuaranteedStopLossOrderRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "orderFillTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "intendedReplacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      },
+      "required": [
+        "tradeID",
+        "price",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "TrailingStopLossOrderTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/TrailingStopLossOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "orderFillTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "replacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "cancellingTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      },
+      "required": [
+        "tradeID",
+        "distance",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "TrailingStopLossOrderRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "triggerCondition": {
+          "$ref": "#/definitions/OrderTriggerCondition"
+        },
+        "reason": {
+          "$ref": "#/definitions/TrailingStopLossOrderReason"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "orderFillTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "intendedReplacesOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      },
+      "required": [
+        "tradeID",
+        "distance",
+        "timeInForce",
+        "triggerCondition"
+      ]
+    },
+    "OrderFillTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "orderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "clientOrderID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "gainQuoteHomeConversionFactor": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "lossQuoteHomeConversionFactor": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "homeConversionFactors": {
+          "$ref": "#/definitions/HomeConversionFactors"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "fullVWAP": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "fullPrice": {
+          "$ref": "#/definitions/ClientPrice"
+        },
+        "reason": {
+          "$ref": "#/definitions/OrderFillReason"
+        },
+        "pl": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "quotePL": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "baseFinancing": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "quoteFinancing": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "commission": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "guaranteedExecutionFee": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "quoteGuaranteedExecutionFee": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "accountBalance": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "tradeOpened": {
+          "$ref": "#/definitions/TradeOpen"
+        },
+        "tradesClosed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TradeReduce"
+          }
+        },
+        "tradeReduced": {
+          "$ref": "#/definitions/TradeReduce"
+        },
+        "halfSpreadCost": {
+          "$ref": "#/definitions/AccountUnits"
+        }
+      }
+    },
+    "OrderCancelTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "orderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "clientOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "reason": {
+          "$ref": "#/definitions/OrderCancelReason"
+        },
+        "replacedByOrderID": {
+          "$ref": "#/definitions/OrderID"
+        }
+      }
+    },
+    "OrderCancelRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "orderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "clientOrderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      }
+    },
+    "OrderClientExtensionsModifyTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "orderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "clientOrderID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "clientExtensionsModify": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "tradeClientExtensionsModify": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      }
+    },
+    "OrderClientExtensionsModifyRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "orderID": {
+          "$ref": "#/definitions/OrderID"
+        },
+        "clientOrderID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "clientExtensionsModify": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "tradeClientExtensionsModify": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      }
+    },
+    "TradeClientExtensionsModifyTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "tradeClientExtensionsModify": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      }
+    },
+    "TradeClientExtensionsModifyRejectTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "tradeClientExtensionsModify": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "rejectReason": {
+          "$ref": "#/definitions/TransactionRejectReason"
+        }
+      }
+    },
+    "MarginCallEnterTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        }
+      }
+    },
+    "MarginCallExtendTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "extensionNumber": {
+          "type": "integer"
+        }
+      }
+    },
+    "MarginCallExitTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        }
+      }
+    },
+    "DelayedTradeClosureTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "reason": {
+          "$ref": "#/definitions/MarketOrderReason"
+        },
+        "tradeIDs": {
+          "$ref": "#/definitions/TradeID"
+        }
+      }
+    },
+    "DailyFinancingTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "accountBalance": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "accountFinancingMode": {
+          "$ref": "#/definitions/AccountFinancingMode"
+        },
+        "positionFinancings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PositionFinancing"
+          }
+        }
+      }
+    },
+    "DividendAdjustmentTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "quoteDividendAdjustment": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "homeConversionFactors": {
+          "$ref": "#/definitions/HomeConversionFactors"
+        },
+        "accountBalance": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "openTradeDividendAdjustments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OpenTradeDividendAdjustment"
+          }
+        }
+      }
+    },
+    "ResetResettablePLTransaction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "userID": {
+          "type": "integer"
+        },
+        "accountID": {
+          "$ref": "#/definitions/AccountID"
+        },
+        "batchID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "requestID": {
+          "$ref": "#/definitions/RequestID"
+        },
+        "type": {
+          "$ref": "#/definitions/TransactionType"
+        }
+      }
+    },
+    "TransactionID": {
+      "type": "string"
+    },
+    "TransactionType": {
+      "type": "string",
+      "enum": [
+        "CREATE",
+        "CLOSE",
+        "REOPEN",
+        "CLIENT_CONFIGURE",
+        "CLIENT_CONFIGURE_REJECT",
+        "TRANSFER_FUNDS",
+        "TRANSFER_FUNDS_REJECT",
+        "MARKET_ORDER",
+        "MARKET_ORDER_REJECT",
+        "FIXED_PRICE_ORDER",
+        "LIMIT_ORDER",
+        "LIMIT_ORDER_REJECT",
+        "STOP_ORDER",
+        "STOP_ORDER_REJECT",
+        "MARKET_IF_TOUCHED_ORDER",
+        "MARKET_IF_TOUCHED_ORDER_REJECT",
+        "TAKE_PROFIT_ORDER",
+        "TAKE_PROFIT_ORDER_REJECT",
+        "STOP_LOSS_ORDER",
+        "STOP_LOSS_ORDER_REJECT",
+        "GUARANTEED_STOP_LOSS_ORDER",
+        "GUARANTEED_STOP_LOSS_ORDER_REJECT",
+        "TRAILING_STOP_LOSS_ORDER",
+        "TRAILING_STOP_LOSS_ORDER_REJECT",
+        "ORDER_FILL",
+        "ORDER_CANCEL",
+        "ORDER_CANCEL_REJECT",
+        "ORDER_CLIENT_EXTENSIONS_MODIFY",
+        "ORDER_CLIENT_EXTENSIONS_MODIFY_REJECT",
+        "TRADE_CLIENT_EXTENSIONS_MODIFY",
+        "TRADE_CLIENT_EXTENSIONS_MODIFY_REJECT",
+        "MARGIN_CALL_ENTER",
+        "MARGIN_CALL_EXTEND",
+        "MARGIN_CALL_EXIT",
+        "DELAYED_TRADE_CLOSURE",
+        "DAILY_FINANCING",
+        "DIVIDEND_ADJUSTMENT",
+        "RESET_RESETTABLE_PL"
+      ]
+    },
+    "FundingReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_FUNDING",
+        "ACCOUNT_TRANSFER",
+        "DIVISION_MIGRATION",
+        "SITE_MIGRATION",
+        "ADJUSTMENT"
+      ]
+    },
+    "MarketOrderReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_ORDER",
+        "TRADE_CLOSE",
+        "POSITION_CLOSEOUT",
+        "MARGIN_CLOSEOUT",
+        "DELAYED_TRADE_CLOSE"
+      ]
+    },
+    "FixedPriceOrderReason": {
+      "type": "string",
+      "enum": [
+        "PLATFORM_ACCOUNT_MIGRATION",
+        "TRADE_CLOSE_DIVISION_ACCOUNT_MIGRATION",
+        "TRADE_CLOSE_ADMINISTRATIVE_ACTION"
+      ]
+    },
+    "LimitOrderReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_ORDER",
+        "REPLACEMENT"
+      ]
+    },
+    "StopOrderReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_ORDER",
+        "REPLACEMENT"
+      ]
+    },
+    "MarketIfTouchedOrderReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_ORDER",
+        "REPLACEMENT"
+      ]
+    },
+    "TakeProfitOrderReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_ORDER",
+        "REPLACEMENT",
+        "ON_FILL"
+      ]
+    },
+    "StopLossOrderReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_ORDER",
+        "REPLACEMENT",
+        "ON_FILL"
+      ]
+    },
+    "GuaranteedStopLossOrderReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_ORDER",
+        "REPLACEMENT",
+        "ON_FILL"
+      ]
+    },
+    "TrailingStopLossOrderReason": {
+      "type": "string",
+      "enum": [
+        "CLIENT_ORDER",
+        "REPLACEMENT",
+        "ON_FILL"
+      ]
+    },
+    "OrderFillReason": {
+      "type": "string",
+      "enum": [
+        "LIMIT_ORDER",
+        "STOP_ORDER",
+        "MARKET_IF_TOUCHED_ORDER",
+        "TAKE_PROFIT_ORDER",
+        "STOP_LOSS_ORDER",
+        "GUARANTEED_STOP_LOSS_ORDER",
+        "TRAILING_STOP_LOSS_ORDER",
+        "MARKET_ORDER",
+        "MARKET_ORDER_TRADE_CLOSE",
+        "MARKET_ORDER_POSITION_CLOSEOUT",
+        "MARKET_ORDER_MARGIN_CLOSEOUT",
+        "MARKET_ORDER_DELAYED_TRADE_CLOSE",
+        "FIXED_PRICE_ORDER",
+        "FIXED_PRICE_ORDER_PLATFORM_ACCOUNT_MIGRATION",
+        "FIXED_PRICE_ORDER_DIVISION_ACCOUNT_MIGRATION",
+        "FIXED_PRICE_ORDER_ADMINISTRATIVE_ACTION"
+      ]
+    },
+    "OrderCancelReason": {
+      "type": "string",
+      "enum": [
+        "INTERNAL_SERVER_ERROR",
+        "ACCOUNT_LOCKED",
+        "ACCOUNT_NEW_POSITIONS_LOCKED",
+        "ACCOUNT_ORDER_CREATION_LOCKED",
+        "ACCOUNT_ORDER_FILL_LOCKED",
+        "CLIENT_REQUEST",
+        "MIGRATION",
+        "MARKET_HALTED",
+        "LINKED_TRADE_CLOSED",
+        "TIME_IN_FORCE_EXPIRED",
+        "INSUFFICIENT_MARGIN",
+        "FIFO_VIOLATION",
+        "BOUNDS_VIOLATION",
+        "CLIENT_REQUEST_REPLACED",
+        "DIVIDEND_ADJUSTMENT_REPLACED",
+        "INSUFFICIENT_LIQUIDITY",
+        "TAKE_PROFIT_ON_FILL_GTD_TIMESTAMP_IN_PAST",
+        "TAKE_PROFIT_ON_FILL_LOSS",
+        "LOSING_TAKE_PROFIT",
+        "STOP_LOSS_ON_FILL_GTD_TIMESTAMP_IN_PAST",
+        "STOP_LOSS_ON_FILL_LOSS",
+        "STOP_LOSS_ON_FILL_PRICE_DISTANCE_MAXIMUM_EXCEEDED",
+        "STOP_LOSS_ON_FILL_REQUIRED",
+        "STOP_LOSS_ON_FILL_GUARANTEED_REQUIRED",
+        "STOP_LOSS_ON_FILL_GUARANTEED_NOT_ALLOWED",
+        "STOP_LOSS_ON_FILL_GUARANTEED_MINIMUM_DISTANCE_NOT_MET",
+        "STOP_LOSS_ON_FILL_GUARANTEED_LEVEL_RESTRICTION_EXCEEDED",
+        "STOP_LOSS_ON_FILL_GUARANTEED_HEDGING_NOT_ALLOWED",
+        "STOP_LOSS_ON_FILL_TIME_IN_FORCE_INVALID",
+        "STOP_LOSS_ON_FILL_TRIGGER_CONDITION_INVALID",
+        "GUARANTEED_STOP_LOSS_ON_FILL_GTD_TIMESTAMP_IN_PAST",
+        "GUARANTEED_STOP_LOSS_ON_FILL_LOSS",
+        "GUARANTEED_STOP_LOSS_ON_FILL_PRICE_DISTANCE_MAXIMUM_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_REQUIRED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_NOT_ALLOWED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_MINIMUM_DISTANCE_NOT_MET",
+        "GUARANTEED_STOP_LOSS_ON_FILL_LEVEL_RESTRICTION_VOLUME_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_LEVEL_RESTRICTION_PRICE_RANGE_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_HEDGING_NOT_ALLOWED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_TIME_IN_FORCE_INVALID",
+        "GUARANTEED_STOP_LOSS_ON_FILL_TRIGGER_CONDITION_INVALID",
+        "TAKE_PROFIT_ON_FILL_PRICE_DISTANCE_MAXIMUM_EXCEEDED",
+        "TRAILING_STOP_LOSS_ON_FILL_GTD_TIMESTAMP_IN_PAST",
+        "CLIENT_TRADE_ID_ALREADY_EXISTS",
+        "POSITION_CLOSEOUT_FAILED",
+        "OPEN_TRADES_ALLOWED_EXCEEDED",
+        "PENDING_ORDERS_ALLOWED_EXCEEDED",
+        "TAKE_PROFIT_ON_FILL_CLIENT_ORDER_ID_ALREADY_EXISTS",
+        "STOP_LOSS_ON_FILL_CLIENT_ORDER_ID_ALREADY_EXISTS",
+        "GUARANTEED_STOP_LOSS_ON_FILL_CLIENT_ORDER_ID_ALREADY_EXISTS",
+        "TRAILING_STOP_LOSS_ON_FILL_CLIENT_ORDER_ID_ALREADY_EXISTS",
+        "POSITION_SIZE_EXCEEDED",
+        "HEDGING_GSLO_VIOLATION",
+        "ACCOUNT_POSITION_VALUE_LIMIT_EXCEEDED",
+        "INSTRUMENT_BID_REDUCE_ONLY",
+        "INSTRUMENT_ASK_REDUCE_ONLY",
+        "INSTRUMENT_BID_HALTED",
+        "INSTRUMENT_ASK_HALTED",
+        "STOP_LOSS_ON_FILL_GUARANTEED_BID_HALTED",
+        "STOP_LOSS_ON_FILL_GUARANTEED_ASK_HALTED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_BID_HALTED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_ASK_HALTED",
+        "FIFO_VIOLATION_SAFEGUARD_VIOLATION",
+        "FIFO_VIOLATION_SAFEGUARD_PARTIAL_CLOSE_VIOLATION",
+        "ORDERS_ON_FILL_RMO_MUTUAL_EXCLUSIVITY_MUTUALLY_EXCLUSIVE_VIOLATION"
+      ]
+    },
+    "OpenTradeDividendAdjustment": {
+      "type": "object",
+      "properties": {
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "dividendAdjustment": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "quoteDividendAdjustment": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "ClientID": {
+      "type": "string"
+    },
+    "ClientTag": {
+      "type": "string"
+    },
+    "ClientComment": {
+      "type": "string"
+    },
+    "ClientExtensions": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ClientID"
+        },
+        "tag": {
+          "$ref": "#/definitions/ClientTag"
+        },
+        "comment": {
+          "$ref": "#/definitions/ClientComment"
+        }
+      }
+    },
+    "TakeProfitDetails": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      }
+    },
+    "StopLossDetails": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "guaranteed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "GuaranteedStopLossDetails": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      }
+    },
+    "TrailingStopLossDetails": {
+      "type": "object",
+      "properties": {
+        "distance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "timeInForce": {
+          "$ref": "#/definitions/TimeInForce"
+        },
+        "gtdTime": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        }
+      }
+    },
+    "TradeOpen": {
+      "type": "object",
+      "properties": {
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "guaranteedExecutionFee": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "quoteGuaranteedExecutionFee": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "clientExtensions": {
+          "$ref": "#/definitions/ClientExtensions"
+        },
+        "halfSpreadCost": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "initialMarginRequired": {
+          "$ref": "#/definitions/AccountUnits"
+        }
+      }
+    },
+    "TradeReduce": {
+      "type": "object",
+      "properties": {
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "units": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "realizedPL": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "baseFinancing": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "quoteFinancing": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "financingRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "guaranteedExecutionFee": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "quoteGuaranteedExecutionFee": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "halfSpreadCost": {
+          "$ref": "#/definitions/AccountUnits"
+        }
+      }
+    },
+    "MarketOrderTradeClose": {
+      "type": "object",
+      "properties": {
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "type": "string"
+        },
+        "units": {
+          "type": "string"
+        }
+      }
+    },
+    "MarketOrderMarginCloseout": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "$ref": "#/definitions/MarketOrderMarginCloseoutReason"
+        }
+      }
+    },
+    "MarketOrderMarginCloseoutReason": {
+      "type": "string",
+      "enum": [
+        "MARGIN_CHECK_VIOLATION",
+        "REGULATORY_MARGIN_CALL_VIOLATION",
+        "REGULATORY_MARGIN_CHECK_VIOLATION"
+      ]
+    },
+    "MarketOrderDelayedTradeClose": {
+      "type": "object",
+      "properties": {
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "clientTradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "sourceTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        }
+      }
+    },
+    "MarketOrderPositionCloseout": {
+      "type": "object",
+      "properties": {
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "units": {
+          "type": "string"
+        }
+      }
+    },
+    "LiquidityRegenerationSchedule": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LiquidityRegenerationScheduleStep"
+          }
+        }
+      }
+    },
+    "LiquidityRegenerationScheduleStep": {
+      "type": "object",
+      "properties": {
+        "timestamp": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "bidLiquidityUsed": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "askLiquidityUsed": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "OpenTradeFinancing": {
+      "type": "object",
+      "properties": {
+        "tradeID": {
+          "$ref": "#/definitions/TradeID"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "baseFinancing": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "quoteFinancing": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "financingRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "PositionFinancing": {
+      "type": "object",
+      "properties": {
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "financing": {
+          "$ref": "#/definitions/AccountUnits"
+        },
+        "baseFinancing": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "quoteFinancing": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "homeConversionFactors": {
+          "$ref": "#/definitions/HomeConversionFactors"
+        },
+        "openTradeFinancings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OpenTradeFinancing"
+          }
+        },
+        "accountFinancingMode": {
+          "$ref": "#/definitions/AccountFinancingMode"
+        }
+      }
+    },
+    "RequestID": {
+      "type": "string"
+    },
+    "ClientRequestID": {
+      "type": "string"
+    },
+    "TransactionRejectReason": {
+      "type": "string",
+      "enum": [
+        "INTERNAL_SERVER_ERROR",
+        "INSTRUMENT_PRICE_UNKNOWN",
+        "ACCOUNT_NOT_ACTIVE",
+        "ACCOUNT_LOCKED",
+        "ACCOUNT_ORDER_CREATION_LOCKED",
+        "ACCOUNT_CONFIGURATION_LOCKED",
+        "ACCOUNT_DEPOSIT_LOCKED",
+        "ACCOUNT_WITHDRAWAL_LOCKED",
+        "ACCOUNT_ORDER_CANCEL_LOCKED",
+        "INSTRUMENT_NOT_TRADEABLE",
+        "PENDING_ORDERS_ALLOWED_EXCEEDED",
+        "ORDER_ID_UNSPECIFIED",
+        "ORDER_DOESNT_EXIST",
+        "ORDER_IDENTIFIER_INCONSISTENCY",
+        "TRADE_ID_UNSPECIFIED",
+        "TRADE_DOESNT_EXIST",
+        "TRADE_IDENTIFIER_INCONSISTENCY",
+        "INSUFFICIENT_MARGIN",
+        "INSTRUMENT_MISSING",
+        "INSTRUMENT_UNKNOWN",
+        "UNITS_MISSING",
+        "UNITS_INVALID",
+        "UNITS_PRECISION_EXCEEDED",
+        "UNITS_LIMIT_EXCEEDED",
+        "UNITS_MINIMUM_NOT_MET",
+        "PRICE_MISSING",
+        "PRICE_INVALID",
+        "PRICE_PRECISION_EXCEEDED",
+        "PRICE_DISTANCE_MISSING",
+        "PRICE_DISTANCE_INVALID",
+        "PRICE_DISTANCE_PRECISION_EXCEEDED",
+        "PRICE_DISTANCE_MAXIMUM_EXCEEDED",
+        "PRICE_DISTANCE_MINIMUM_NOT_MET",
+        "TIME_IN_FORCE_MISSING",
+        "TIME_IN_FORCE_INVALID",
+        "TIME_IN_FORCE_GTD_TIMESTAMP_MISSING",
+        "TIME_IN_FORCE_GTD_TIMESTAMP_IN_PAST",
+        "PRICE_BOUND_INVALID",
+        "PRICE_BOUND_PRECISION_EXCEEDED",
+        "ORDERS_ON_FILL_DUPLICATE_CLIENT_ORDER_IDS",
+        "TRADE_ON_FILL_CLIENT_EXTENSIONS_NOT_SUPPORTED",
+        "CLIENT_ORDER_ID_INVALID",
+        "CLIENT_ORDER_ID_ALREADY_EXISTS",
+        "CLIENT_ORDER_TAG_INVALID",
+        "CLIENT_ORDER_COMMENT_INVALID",
+        "CLIENT_TRADE_ID_INVALID",
+        "CLIENT_TRADE_ID_ALREADY_EXISTS",
+        "CLIENT_TRADE_TAG_INVALID",
+        "CLIENT_TRADE_COMMENT_INVALID",
+        "ORDER_FILL_POSITION_ACTION_MISSING",
+        "ORDER_FILL_POSITION_ACTION_INVALID",
+        "TRIGGER_CONDITION_MISSING",
+        "TRIGGER_CONDITION_INVALID",
+        "ORDER_PARTIAL_FILL_OPTION_MISSING",
+        "ORDER_PARTIAL_FILL_OPTION_INVALID",
+        "INVALID_REISSUE_IMMEDIATE_PARTIAL_FILL",
+        "ORDERS_ON_FILL_RMO_MUTUAL_EXCLUSIVITY_MUTUALLY_EXCLUSIVE_VIOLATION",
+        "ORDERS_ON_FILL_RMO_MUTUAL_EXCLUSIVITY_GSLO_EXCLUDES_OTHERS_VIOLATION",
+        "TAKE_PROFIT_ORDER_ALREADY_EXISTS",
+        "TAKE_PROFIT_ORDER_WOULD_VIOLATE_FIFO_VIOLATION_SAFEGUARD",
+        "TAKE_PROFIT_ON_FILL_PRICE_MISSING",
+        "TAKE_PROFIT_ON_FILL_PRICE_INVALID",
+        "TAKE_PROFIT_ON_FILL_PRICE_PRECISION_EXCEEDED",
+        "TAKE_PROFIT_ON_FILL_TIME_IN_FORCE_MISSING",
+        "TAKE_PROFIT_ON_FILL_TIME_IN_FORCE_INVALID",
+        "TAKE_PROFIT_ON_FILL_GTD_TIMESTAMP_MISSING",
+        "TAKE_PROFIT_ON_FILL_GTD_TIMESTAMP_IN_PAST",
+        "TAKE_PROFIT_ON_FILL_CLIENT_ORDER_ID_INVALID",
+        "TAKE_PROFIT_ON_FILL_CLIENT_ORDER_TAG_INVALID",
+        "TAKE_PROFIT_ON_FILL_CLIENT_ORDER_COMMENT_INVALID",
+        "TAKE_PROFIT_ON_FILL_TRIGGER_CONDITION_MISSING",
+        "TAKE_PROFIT_ON_FILL_TRIGGER_CONDITION_INVALID",
+        "STOP_LOSS_ORDER_ALREADY_EXISTS",
+        "STOP_LOSS_ORDER_GUARANTEED_REQUIRED",
+        "STOP_LOSS_ORDER_GUARANTEED_PRICE_WITHIN_SPREAD",
+        "STOP_LOSS_ORDER_GUARANTEED_NOT_ALLOWED",
+        "STOP_LOSS_ORDER_GUARANTEED_HALTED_CREATE_VIOLATION",
+        "STOP_LOSS_ORDER_GUARANTEED_HALTED_TIGHTEN_VIOLATION",
+        "STOP_LOSS_ORDER_GUARANTEED_HEDGING_NOT_ALLOWED",
+        "STOP_LOSS_ORDER_GUARANTEED_MINIMUM_DISTANCE_NOT_MET",
+        "STOP_LOSS_ORDER_NOT_CANCELABLE",
+        "STOP_LOSS_ORDER_NOT_REPLACEABLE",
+        "STOP_LOSS_ORDER_GUARANTEED_LEVEL_RESTRICTION_EXCEEDED",
+        "STOP_LOSS_ORDER_PRICE_AND_DISTANCE_BOTH_SPECIFIED",
+        "STOP_LOSS_ORDER_PRICE_AND_DISTANCE_BOTH_MISSING",
+        "STOP_LOSS_ORDER_WOULD_VIOLATE_FIFO_VIOLATION_SAFEGUARD",
+        "STOP_LOSS_ORDER_RMO_MUTUAL_EXCLUSIVITY_MUTUALLY_EXCLUSIVE_VIOLATION",
+        "STOP_LOSS_ORDER_RMO_MUTUAL_EXCLUSIVITY_GSLO_EXCLUDES_OTHERS_VIOLATION",
+        "STOP_LOSS_ON_FILL_REQUIRED_FOR_PENDING_ORDER",
+        "STOP_LOSS_ON_FILL_GUARANTEED_NOT_ALLOWED",
+        "STOP_LOSS_ON_FILL_GUARANTEED_REQUIRED",
+        "STOP_LOSS_ON_FILL_PRICE_MISSING",
+        "STOP_LOSS_ON_FILL_PRICE_INVALID",
+        "STOP_LOSS_ON_FILL_PRICE_PRECISION_EXCEEDED",
+        "STOP_LOSS_ON_FILL_GUARANTEED_MINIMUM_DISTANCE_NOT_MET",
+        "STOP_LOSS_ON_FILL_GUARANTEED_LEVEL_RESTRICTION_EXCEEDED",
+        "STOP_LOSS_ON_FILL_DISTANCE_INVALID",
+        "STOP_LOSS_ON_FILL_PRICE_DISTANCE_MAXIMUM_EXCEEDED",
+        "STOP_LOSS_ON_FILL_DISTANCE_PRECISION_EXCEEDED",
+        "STOP_LOSS_ON_FILL_PRICE_AND_DISTANCE_BOTH_SPECIFIED",
+        "STOP_LOSS_ON_FILL_PRICE_AND_DISTANCE_BOTH_MISSING",
+        "STOP_LOSS_ON_FILL_TIME_IN_FORCE_MISSING",
+        "STOP_LOSS_ON_FILL_TIME_IN_FORCE_INVALID",
+        "STOP_LOSS_ON_FILL_GTD_TIMESTAMP_MISSING",
+        "STOP_LOSS_ON_FILL_GTD_TIMESTAMP_IN_PAST",
+        "STOP_LOSS_ON_FILL_CLIENT_ORDER_ID_INVALID",
+        "STOP_LOSS_ON_FILL_CLIENT_ORDER_TAG_INVALID",
+        "STOP_LOSS_ON_FILL_CLIENT_ORDER_COMMENT_INVALID",
+        "STOP_LOSS_ON_FILL_TRIGGER_CONDITION_MISSING",
+        "STOP_LOSS_ON_FILL_TRIGGER_CONDITION_INVALID",
+        "GUARANTEED_STOP_LOSS_ORDER_ALREADY_EXISTS",
+        "GUARANTEED_STOP_LOSS_ORDER_REQUIRED",
+        "GUARANTEED_STOP_LOSS_ORDER_PRICE_WITHIN_SPREAD",
+        "GUARANTEED_STOP_LOSS_ORDER_NOT_ALLOWED",
+        "GUARANTEED_STOP_LOSS_ORDER_HALTED_CREATE_VIOLATION",
+        "GUARANTEED_STOP_LOSS_ORDER_CREATE_VIOLATION",
+        "GUARANTEED_STOP_LOSS_ORDER_HALTED_TIGHTEN_VIOLATION",
+        "GUARANTEED_STOP_LOSS_ORDER_TIGHTEN_VIOLATION",
+        "GUARANTEED_STOP_LOSS_ORDER_HEDGING_NOT_ALLOWED",
+        "GUARANTEED_STOP_LOSS_ORDER_MINIMUM_DISTANCE_NOT_MET",
+        "GUARANTEED_STOP_LOSS_ORDER_NOT_CANCELABLE",
+        "GUARANTEED_STOP_LOSS_ORDER_HALTED_NOT_CANCELABLE",
+        "GUARANTEED_STOP_LOSS_ORDER_NOT_REPLACEABLE",
+        "GUARANTEED_STOP_LOSS_ORDER_HALTED_NOT_REPLACEABLE",
+        "GUARANTEED_STOP_LOSS_ORDER_LEVEL_RESTRICTION_VOLUME_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ORDER_LEVEL_RESTRICTION_PRICE_RANGE_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ORDER_PRICE_AND_DISTANCE_BOTH_SPECIFIED",
+        "GUARANTEED_STOP_LOSS_ORDER_PRICE_AND_DISTANCE_BOTH_MISSING",
+        "GUARANTEED_STOP_LOSS_ORDER_WOULD_VIOLATE_FIFO_VIOLATION_SAFEGUARD",
+        "GUARANTEED_STOP_LOSS_ORDER_RMO_MUTUAL_EXCLUSIVITY_MUTUALLY_EXCLUSIVE_VIOLATION",
+        "GUARANTEED_STOP_LOSS_ORDER_RMO_MUTUAL_EXCLUSIVITY_GSLO_EXCLUDES_OTHERS_VIOLATION",
+        "GUARANTEED_STOP_LOSS_ON_FILL_REQUIRED_FOR_PENDING_ORDER",
+        "GUARANTEED_STOP_LOSS_ON_FILL_NOT_ALLOWED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_REQUIRED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_PRICE_MISSING",
+        "GUARANTEED_STOP_LOSS_ON_FILL_PRICE_INVALID",
+        "GUARANTEED_STOP_LOSS_ON_FILL_PRICE_PRECISION_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_MINIMUM_DISTANCE_NOT_MET",
+        "GUARANTEED_STOP_LOSS_ON_FILL_LEVEL_RESTRICTION_VOLUME_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_LEVEL_RESTRICTION_PRICE_RANGE_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_DISTANCE_INVALID",
+        "GUARANTEED_STOP_LOSS_ON_FILL_PRICE_DISTANCE_MAXIMUM_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_DISTANCE_PRECISION_EXCEEDED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_PRICE_AND_DISTANCE_BOTH_SPECIFIED",
+        "GUARANTEED_STOP_LOSS_ON_FILL_PRICE_AND_DISTANCE_BOTH_MISSING",
+        "GUARANTEED_STOP_LOSS_ON_FILL_TIME_IN_FORCE_MISSING",
+        "GUARANTEED_STOP_LOSS_ON_FILL_TIME_IN_FORCE_INVALID",
+        "GUARANTEED_STOP_LOSS_ON_FILL_GTD_TIMESTAMP_MISSING",
+        "GUARANTEED_STOP_LOSS_ON_FILL_GTD_TIMESTAMP_IN_PAST",
+        "GUARANTEED_STOP_LOSS_ON_FILL_CLIENT_ORDER_ID_INVALID",
+        "GUARANTEED_STOP_LOSS_ON_FILL_CLIENT_ORDER_TAG_INVALID",
+        "GUARANTEED_STOP_LOSS_ON_FILL_CLIENT_ORDER_COMMENT_INVALID",
+        "GUARANTEED_STOP_LOSS_ON_FILL_TRIGGER_CONDITION_MISSING",
+        "GUARANTEED_STOP_LOSS_ON_FILL_TRIGGER_CONDITION_INVALID",
+        "TRAILING_STOP_LOSS_ORDER_ALREADY_EXISTS",
+        "TRAILING_STOP_LOSS_ORDER_WOULD_VIOLATE_FIFO_VIOLATION_SAFEGUARD",
+        "TRAILING_STOP_LOSS_ORDER_RMO_MUTUAL_EXCLUSIVITY_MUTUALLY_EXCLUSIVE_VIOLATION",
+        "TRAILING_STOP_LOSS_ORDER_RMO_MUTUAL_EXCLUSIVITY_GSLO_EXCLUDES_OTHERS_VIOLATION",
+        "TRAILING_STOP_LOSS_ON_FILL_PRICE_DISTANCE_MISSING",
+        "TRAILING_STOP_LOSS_ON_FILL_PRICE_DISTANCE_INVALID",
+        "TRAILING_STOP_LOSS_ON_FILL_PRICE_DISTANCE_PRECISION_EXCEEDED",
+        "TRAILING_STOP_LOSS_ON_FILL_PRICE_DISTANCE_MAXIMUM_EXCEEDED",
+        "TRAILING_STOP_LOSS_ON_FILL_PRICE_DISTANCE_MINIMUM_NOT_MET",
+        "TRAILING_STOP_LOSS_ON_FILL_TIME_IN_FORCE_MISSING",
+        "TRAILING_STOP_LOSS_ON_FILL_TIME_IN_FORCE_INVALID",
+        "TRAILING_STOP_LOSS_ON_FILL_GTD_TIMESTAMP_MISSING",
+        "TRAILING_STOP_LOSS_ON_FILL_GTD_TIMESTAMP_IN_PAST",
+        "TRAILING_STOP_LOSS_ON_FILL_CLIENT_ORDER_ID_INVALID",
+        "TRAILING_STOP_LOSS_ON_FILL_CLIENT_ORDER_TAG_INVALID",
+        "TRAILING_STOP_LOSS_ON_FILL_CLIENT_ORDER_COMMENT_INVALID",
+        "TRAILING_STOP_LOSS_ORDERS_NOT_SUPPORTED",
+        "TRAILING_STOP_LOSS_ON_FILL_TRIGGER_CONDITION_MISSING",
+        "TRAILING_STOP_LOSS_ON_FILL_TRIGGER_CONDITION_INVALID",
+        "CLOSE_TRADE_TYPE_MISSING",
+        "CLOSE_TRADE_PARTIAL_UNITS_MISSING",
+        "CLOSE_TRADE_UNITS_EXCEED_TRADE_SIZE",
+        "CLOSEOUT_POSITION_DOESNT_EXIST",
+        "CLOSEOUT_POSITION_INCOMPLETE_SPECIFICATION",
+        "CLOSEOUT_POSITION_UNITS_EXCEED_POSITION_SIZE",
+        "CLOSEOUT_POSITION_REJECT",
+        "CLOSEOUT_POSITION_PARTIAL_UNITS_MISSING",
+        "MARKUP_GROUP_ID_INVALID",
+        "POSITION_AGGREGATION_MODE_INVALID",
+        "ADMIN_CONFIGURE_DATA_MISSING",
+        "MARGIN_RATE_INVALID",
+        "MARGIN_RATE_WOULD_TRIGGER_CLOSEOUT",
+        "ALIAS_INVALID",
+        "CLIENT_CONFIGURE_DATA_MISSING",
+        "MARGIN_RATE_WOULD_TRIGGER_MARGIN_CALL",
+        "AMOUNT_INVALID",
+        "INSUFFICIENT_FUNDS",
+        "AMOUNT_MISSING",
+        "FUNDING_REASON_MISSING",
+        "OCA_ORDER_IDS_STOP_LOSS_NOT_ALLOWED",
+        "CLIENT_EXTENSIONS_DATA_MISSING",
+        "REPLACING_ORDER_INVALID",
+        "REPLACING_TRADE_ID_INVALID",
+        "ORDER_CANCEL_WOULD_TRIGGER_CLOSEOUT"
+      ]
+    },
+    "TransactionFilter": {
+      "type": "string",
+      "enum": [
+        "ORDER",
+        "FUNDING",
+        "ADMIN",
+        "CREATE",
+        "CLOSE",
+        "REOPEN",
+        "CLIENT_CONFIGURE",
+        "CLIENT_CONFIGURE_REJECT",
+        "TRANSFER_FUNDS",
+        "TRANSFER_FUNDS_REJECT",
+        "MARKET_ORDER",
+        "MARKET_ORDER_REJECT",
+        "LIMIT_ORDER",
+        "LIMIT_ORDER_REJECT",
+        "STOP_ORDER",
+        "STOP_ORDER_REJECT",
+        "MARKET_IF_TOUCHED_ORDER",
+        "MARKET_IF_TOUCHED_ORDER_REJECT",
+        "TAKE_PROFIT_ORDER",
+        "TAKE_PROFIT_ORDER_REJECT",
+        "STOP_LOSS_ORDER",
+        "STOP_LOSS_ORDER_REJECT",
+        "GUARANTEED_STOP_LOSS_ORDER",
+        "GUARANTEED_STOP_LOSS_ORDER_REJECT",
+        "TRAILING_STOP_LOSS_ORDER",
+        "TRAILING_STOP_LOSS_ORDER_REJECT",
+        "ONE_CANCELS_ALL_ORDER",
+        "ONE_CANCELS_ALL_ORDER_REJECT",
+        "ONE_CANCELS_ALL_ORDER_TRIGGERED",
+        "ORDER_FILL",
+        "ORDER_CANCEL",
+        "ORDER_CANCEL_REJECT",
+        "ORDER_CLIENT_EXTENSIONS_MODIFY",
+        "ORDER_CLIENT_EXTENSIONS_MODIFY_REJECT",
+        "TRADE_CLIENT_EXTENSIONS_MODIFY",
+        "TRADE_CLIENT_EXTENSIONS_MODIFY_REJECT",
+        "MARGIN_CALL_ENTER",
+        "MARGIN_CALL_EXTEND",
+        "MARGIN_CALL_EXIT",
+        "DELAYED_TRADE_CLOSURE",
+        "DAILY_FINANCING",
+        "RESET_RESETTABLE_PL"
+      ]
+    },
+    "TransactionHeartbeat": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "lastTransactionID": {
+          "$ref": "#/definitions/TransactionID"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        }
+      }
+    },
+    "ClientPrice": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "instrument": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        },
+        "status": {
+          "$ref": "#/definitions/PriceStatus"
+        },
+        "tradeable": {
+          "type": "boolean"
+        },
+        "bids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PriceBucket"
+          }
+        },
+        "asks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PriceBucket"
+          }
+        },
+        "closeoutBid": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "closeoutAsk": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "quoteHomeConversionFactors": {
+          "$ref": "#/definitions/QuoteHomeConversionFactors"
+        },
+        "unitsAvailable": {
+          "$ref": "#/definitions/UnitsAvailable"
+        }
+      }
+    },
+    "PriceStatus": {
+      "type": "string",
+      "enum": [
+        "tradeable",
+        "non-tradeable",
+        "invalid"
+      ]
+    },
+    "QuoteHomeConversionFactors": {
+      "type": "object",
+      "properties": {
+        "positiveUnits": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "negativeUnits": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "HomeConversions": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "$ref": "#/definitions/Currency"
+        },
+        "accountGain": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "accountLoss": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "positionValue": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "PricingHeartbeat": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/definitions/DateTime"
+        }
+      }
+    },
+    "CandleSpecification": {
+      "type": "string"
+    },
+    "PriceValue": {
+      "type": "string"
+    },
+    "PriceBucket": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "$ref": "#/definitions/PriceValue"
+        },
+        "liquidity": {
+          "type": "number"
+        }
+      }
+    },
+    "DecimalNumber": {
+      "type": "string"
+    },
+    "AccountUnits": {
+      "type": "string"
+    },
+    "Currency": {
+      "type": "string"
+    },
+    "Tag": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "InstrumentName": {
+      "type": "string"
+    },
+    "InstrumentType": {
+      "type": "string",
+      "enum": [
+        "CURRENCY",
+        "CFD",
+        "METAL"
+      ]
+    },
+    "DayOfWeek": {
+      "type": "string",
+      "enum": [
+        "SUNDAY",
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY",
+        "SATURDAY"
+      ]
+    },
+    "FinancingDayOfWeek": {
+      "type": "object",
+      "properties": {
+        "dayOfWeek": {
+          "$ref": "#/definitions/DayOfWeek"
+        },
+        "daysCharged": {
+          "type": "integer"
+        }
+      }
+    },
+    "InstrumentFinancing": {
+      "type": "object",
+      "properties": {
+        "longRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "shortRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "financingDaysOfWeek": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FinancingDayOfWeek"
+          }
+        }
+      }
+    },
+    "Instrument": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/InstrumentName"
+        },
+        "type": {
+          "$ref": "#/definitions/InstrumentType"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "pipLocation": {
+          "type": "integer"
+        },
+        "displayPrecision": {
+          "type": "integer"
+        },
+        "tradeUnitsPrecision": {
+          "type": "integer"
+        },
+        "minimumTradeSize": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "maximumTrailingStopDistance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "minimumGuaranteedStopLossDistance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "minimumTrailingStopDistance": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "maximumPositionSize": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "maximumOrderUnits": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "marginRate": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "commission": {
+          "$ref": "#/definitions/InstrumentCommission"
+        },
+        "guaranteedStopLossOrderMode": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderModeForInstrument"
+        },
+        "guaranteedStopLossOrderExecutionPremium": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "guaranteedStopLossOrderLevelRestriction": {
+          "$ref": "#/definitions/GuaranteedStopLossOrderLevelRestriction"
+        },
+        "financing": {
+          "$ref": "#/definitions/InstrumentFinancing"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Tag"
+          }
+        }
+      }
+    },
+    "DateTime": {
+      "type": "string"
+    },
+    "AcceptDatetimeFormat": {
+      "type": "string",
+      "enum": [
+        "UNIX",
+        "RFC3339"
+      ]
+    },
+    "InstrumentCommission": {
+      "type": "object",
+      "properties": {
+        "commission": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "unitsTraded": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "minimumCommission": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "GuaranteedStopLossOrderModeForInstrument": {
+      "type": "string",
+      "enum": [
+        "DISABLED",
+        "ALLOWED",
+        "REQUIRED"
+      ]
+    },
+    "GuaranteedStopLossOrderLevelRestriction": {
+      "type": "object",
+      "properties": {
+        "volume": {
+          "$ref": "#/definitions/DecimalNumber"
+        },
+        "priceRange": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "Direction": {
+      "type": "string",
+      "enum": [
+        "LONG",
+        "SHORT"
+      ]
+    },
+    "PricingComponent": {
+      "type": "string"
+    },
+    "ConversionFactor": {
+      "type": "object",
+      "properties": {
+        "factor": {
+          "$ref": "#/definitions/DecimalNumber"
+        }
+      }
+    },
+    "HomeConversionFactors": {
+      "type": "object",
+      "properties": {
+        "gainQuoteHome": {
+          "$ref": "#/definitions/ConversionFactor"
+        },
+        "lossQuoteHome": {
+          "$ref": "#/definitions/ConversionFactor"
+        },
+        "gainBaseHome": {
+          "$ref": "#/definitions/ConversionFactor"
+        },
+        "lossBaseHome": {
+          "$ref": "#/definitions/ConversionFactor"
+        }
+      }
+    }
+  }
+}

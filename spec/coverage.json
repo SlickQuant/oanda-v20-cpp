@@ -1,0 +1,412 @@
+[
+  {
+    "name": "get_instrument_candles",
+    "method": "GET",
+    "path": "/v3/instruments/{instrument}/candles",
+    "stream": false,
+    "request_type": "get_instrument_candles_request",
+    "response_type": "get_instrument_candles_response",
+    "public_api": "client::get_instrument_candles",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_instrument_price",
+    "method": "GET",
+    "path": "/v3/instruments/{instrument}/price",
+    "stream": false,
+    "request_type": "get_instrument_price_request",
+    "response_type": "get_instrument_price_response",
+    "public_api": "client::get_instrument_price",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_instrument_price_range",
+    "method": "GET",
+    "path": "/v3/instruments/{instrument}/price/range",
+    "stream": false,
+    "request_type": "get_instrument_price_range_request",
+    "response_type": "get_instrument_price_range_response",
+    "public_api": "client::get_instrument_price_range",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_order_book",
+    "method": "GET",
+    "path": "/v3/instruments/{instrument}/orderBook",
+    "stream": false,
+    "request_type": "get_order_book_request",
+    "response_type": "get_order_book_response",
+    "public_api": "client::get_order_book",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_position_book",
+    "method": "GET",
+    "path": "/v3/instruments/{instrument}/positionBook",
+    "stream": false,
+    "request_type": "get_position_book_request",
+    "response_type": "get_position_book_response",
+    "public_api": "client::get_position_book",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "list_positions",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/positions",
+    "stream": false,
+    "request_type": "list_positions_request",
+    "response_type": "list_positions_response",
+    "public_api": "client::list_positions",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "list_open_positions",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/openPositions",
+    "stream": false,
+    "request_type": "list_open_positions_request",
+    "response_type": "list_open_positions_response",
+    "public_api": "client::list_open_positions",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_position",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/positions/{instrument}",
+    "stream": false,
+    "request_type": "get_position_request",
+    "response_type": "get_position_response",
+    "public_api": "client::get_position",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "close_position",
+    "method": "PUT",
+    "path": "/v3/accounts/{accountID}/positions/{instrument}/close",
+    "stream": false,
+    "request_type": "close_position_request",
+    "response_type": "close_position_response",
+    "public_api": "client::close_position",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "list_trades",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/trades",
+    "stream": false,
+    "request_type": "list_trades_request",
+    "response_type": "list_trades_response",
+    "public_api": "client::list_trades",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "list_open_trades",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/openTrades",
+    "stream": false,
+    "request_type": "list_open_trades_request",
+    "response_type": "list_open_trades_response",
+    "public_api": "client::list_open_trades",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_trade",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/trades/{tradeSpecifier}",
+    "stream": false,
+    "request_type": "get_trade_request",
+    "response_type": "get_trade_response",
+    "public_api": "client::get_trade",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "close_trade",
+    "method": "PUT",
+    "path": "/v3/accounts/{accountID}/trades/{tradeSpecifier}/close",
+    "stream": false,
+    "request_type": "close_trade_request",
+    "response_type": "close_trade_response",
+    "public_api": "client::close_trade",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "set_trade_client_extensions",
+    "method": "PUT",
+    "path": "/v3/accounts/{accountID}/trades/{tradeSpecifier}/clientExtensions",
+    "stream": false,
+    "request_type": "set_trade_client_extensions_request",
+    "response_type": "set_trade_client_extensions_response",
+    "public_api": "client::set_trade_client_extensions",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "set_trade_dependent_orders",
+    "method": "PUT",
+    "path": "/v3/accounts/{accountID}/trades/{tradeSpecifier}/orders",
+    "stream": false,
+    "request_type": "set_trade_dependent_orders_request",
+    "response_type": "set_trade_dependent_orders_response",
+    "public_api": "client::set_trade_dependent_orders",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "list_accounts",
+    "method": "GET",
+    "path": "/v3/accounts",
+    "stream": false,
+    "request_type": "list_accounts_request",
+    "response_type": "list_accounts_response",
+    "public_api": "client::list_accounts",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_account",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}",
+    "stream": false,
+    "request_type": "get_account_request",
+    "response_type": "get_account_response",
+    "public_api": "client::get_account",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_account_summary",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/summary",
+    "stream": false,
+    "request_type": "get_account_summary_request",
+    "response_type": "get_account_summary_response",
+    "public_api": "client::get_account_summary",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_account_instruments",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/instruments",
+    "stream": false,
+    "request_type": "get_account_instruments_request",
+    "response_type": "get_account_instruments_response",
+    "public_api": "client::get_account_instruments",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "configure_account",
+    "method": "PATCH",
+    "path": "/v3/accounts/{accountID}/configuration",
+    "stream": false,
+    "request_type": "configure_account_request",
+    "response_type": "configure_account_response",
+    "public_api": "client::configure_account",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_account_changes",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/changes",
+    "stream": false,
+    "request_type": "get_account_changes_request",
+    "response_type": "get_account_changes_response",
+    "public_api": "client::get_account_changes",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "list_transactions",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/transactions",
+    "stream": false,
+    "request_type": "list_transactions_request",
+    "response_type": "list_transactions_response",
+    "public_api": "client::list_transactions",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_transaction",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/transactions/{transactionID}",
+    "stream": false,
+    "request_type": "get_transaction_request",
+    "response_type": "get_transaction_response",
+    "public_api": "client::get_transaction",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_transaction_range",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/transactions/idrange",
+    "stream": false,
+    "request_type": "get_transaction_range_request",
+    "response_type": "get_transaction_range_response",
+    "public_api": "client::get_transaction_range",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_transactions_since_id",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/transactions/sinceid",
+    "stream": false,
+    "request_type": "get_transactions_since_id_request",
+    "response_type": "get_transactions_since_id_response",
+    "public_api": "client::get_transactions_since_id",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "stream_transactions",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/transactions/stream",
+    "stream": true,
+    "request_type": "stream_transactions_request",
+    "response_type": "stream_transactions_response",
+    "public_api": "stream::transactions",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_user_info",
+    "method": "GET",
+    "path": "/v3/users/{userSpecifier}",
+    "stream": false,
+    "request_type": "get_user_info_request",
+    "response_type": "get_user_info_response",
+    "public_api": "client::get_user_info",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_external_user_info",
+    "method": "GET",
+    "path": "/v3/users/{userSpecifier}/externalInfo",
+    "stream": false,
+    "request_type": "get_external_user_info_request",
+    "response_type": "get_external_user_info_response",
+    "public_api": "client::get_external_user_info",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_base_prices",
+    "method": "GET",
+    "path": "/v3/pricing",
+    "stream": false,
+    "request_type": "get_base_prices_request",
+    "response_type": "get_base_prices_response",
+    "public_api": "client::get_base_prices",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_price_range",
+    "method": "GET",
+    "path": "/v3/pricing/range",
+    "stream": false,
+    "request_type": "get_price_range_request",
+    "response_type": "get_price_range_response",
+    "public_api": "client::get_price_range",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_prices",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/pricing",
+    "stream": false,
+    "request_type": "get_prices_request",
+    "response_type": "get_prices_response",
+    "public_api": "client::get_prices",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "stream_pricing",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/pricing/stream",
+    "stream": true,
+    "request_type": "stream_pricing_request",
+    "response_type": "stream_pricing_response",
+    "public_api": "stream::pricing",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_account_instrument_candles",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/instruments/{instrument}/candles",
+    "stream": false,
+    "request_type": "get_account_instrument_candles_request",
+    "response_type": "get_account_instrument_candles_response",
+    "public_api": "client::get_account_instrument_candles",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "create_order",
+    "method": "POST",
+    "path": "/v3/accounts/{accountID}/orders",
+    "stream": false,
+    "request_type": "create_order_request",
+    "response_type": "create_order_response",
+    "public_api": "client::create_order",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "list_orders",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/orders",
+    "stream": false,
+    "request_type": "list_orders_request",
+    "response_type": "list_orders_response",
+    "public_api": "client::list_orders",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "list_pending_orders",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/pendingOrders",
+    "stream": false,
+    "request_type": "list_pending_orders_request",
+    "response_type": "list_pending_orders_response",
+    "public_api": "client::list_pending_orders",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_order",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/orders/{orderSpecifier}",
+    "stream": false,
+    "request_type": "get_order_request",
+    "response_type": "get_order_response",
+    "public_api": "client::get_order",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "replace_order",
+    "method": "PUT",
+    "path": "/v3/accounts/{accountID}/orders/{orderSpecifier}",
+    "stream": false,
+    "request_type": "replace_order_request",
+    "response_type": "replace_order_response",
+    "public_api": "client::replace_order",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "cancel_order",
+    "method": "PUT",
+    "path": "/v3/accounts/{accountID}/orders/{orderSpecifier}/cancel",
+    "stream": false,
+    "request_type": "cancel_order_request",
+    "response_type": "cancel_order_response",
+    "public_api": "client::cancel_order",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "set_order_client_extensions",
+    "method": "PUT",
+    "path": "/v3/accounts/{accountID}/orders/{orderSpecifier}/clientExtensions",
+    "stream": false,
+    "request_type": "set_order_client_extensions_request",
+    "response_type": "set_order_client_extensions_response",
+    "public_api": "client::set_order_client_extensions",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  },
+  {
+    "name": "get_latest_candles",
+    "method": "GET",
+    "path": "/v3/accounts/{accountID}/candles/latest",
+    "stream": false,
+    "request_type": "get_latest_candles_request",
+    "response_type": "get_latest_candles_response",
+    "public_api": "client::get_latest_candles",
+    "contract_test": "coverage.every_endpoint_has_wire_and_decoder_contract"
+  }
+]

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.25)
+project(oanda-package-consumer LANGUAGES CXX)
+find_package(oanda-v20-cpp CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE oanda-v20-cpp::oanda-v20-cpp)
+enable_testing()
+add_test(NAME consumer COMMAND consumer)
