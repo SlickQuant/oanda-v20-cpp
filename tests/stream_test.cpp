@@ -313,7 +313,7 @@ TEST(streams, open_while_closing_reopens_after_disconnect) {
             return s;
         });
         boost::asio::io_context io;
-        int connected = 0, disconnected = 0;
+        int connected = 0, disconnected = 0, events = 0;
         stream_callbacks callbacks;
         callbacks.connected_ = [&](auto&) {
             ++connected;
@@ -323,7 +323,12 @@ TEST(streams, open_while_closing_reopens_after_disconnect) {
         };
         stream_options options;
         options.executor_ = io.get_executor();
-        auto subscription = stream::transactions(server.config(), {"account"}, [](auto&) {}, callbacks, options);
+        auto subscription = stream::transactions(
+            server.config(), {"account"},
+            [&](auto&) {
+                ++events;
+            },
+            callbacks, options);
         auto run_until = [&](auto done) {
             const auto deadline = std::chrono::steady_clock::now() + 3s;
             while (!done() && std::chrono::steady_clock::now() < deadline) {
@@ -332,9 +337,12 @@ TEST(streams, open_while_closing_reopens_after_disconnect) {
         };
         subscription->open();
         run_until([&] {
-            return connected == 1;
+            return events == 1;
         });
         ASSERT_EQ(connected, 1);
+        // Parks the session on the read the server leaves idle. A session step still queued would see the closed
+        // generation and disconnect before the posted open(), which then starts a new session.
+        io.run_for(100ms);
         subscription->close();
         subscription->open();
         if (close_again) {
